@@ -16,7 +16,7 @@ jobs:
     with:
       platform-repository: JhonathanOliveiraa/tcc-platform
       overlay-path: apps/catalogo-front/hml
-      # Vitest + jsdom sob Node 24 (AD-9); os padrões do template (ChromeHeadless, Node 22) não servem.
+      # Vitest + jsdom sob Node 24; os padrões do template (ChromeHeadless, Node 22) não servem.
       node-version: "24"
       test-command: "npm test -- --watch=false"
       enable-deploy: ${{ github.event_name != 'pull_request' }}
