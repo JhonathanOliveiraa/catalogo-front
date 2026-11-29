@@ -13,7 +13,8 @@ RUN npm run build
 # Imagem final: nginx não-root (UID 101), porta 8080. O nginx.conf principal da imagem não é
 # substituído: ele já põe pid e temporários em /tmp, compatível com readOnlyRootFilesystem
 # + emptyDir em /tmp e /var/cache/nginx.
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
+# Linha mainline (1.31): a estável 1.30.6 tem CVEs críticas corrigidas só na 1.30.7, ainda não publicada.
 # Pacotes da imagem base atualizados no build: correções do Alpine publicadas depois da última
 # imagem do nginx (ex.: CVE-2026-111497 em brotli-libs, barrada pelo Trivy na 1ª esteira).
 # Único RUN do estágio arm64 (executado sob QEMU na CI; leva poucos segundos).
