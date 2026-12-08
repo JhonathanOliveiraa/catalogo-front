@@ -15,6 +15,15 @@
   text-decoration: none;
 }
 
+.versao {
+  margin-left: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font: var(--mat-sys-label-large);
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
 .principal {
   padding: 24px;
 }
